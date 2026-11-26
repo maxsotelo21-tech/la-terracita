@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La Terracita · Menú</title>
+<meta name="description" content="Menú digital de La Terracita: Cocina Exquisita y Cafetería.">
+<meta name="theme-color" content="#FDEFE3">
+<link rel="icon" href="img/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FDEFE3; --cream2:#FCE3D3; --red:#EA1E50; --red2:#E5392E; --gold:#B08A57; --orange:#F39A2B; --orange2:#F26B2A;
+  --line:#F3B184; --line2:#EE8E7A; --ink:#3B302C; --muted:#6c5d55; --brown:#6E3F1C; --paper:#fff;
+  --ease:cubic-bezier(.4,0,.2,1); --out:cubic-bezier(.05,.7,.1,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Crimson Pro",Georgia,serif;color:var(--ink);background:var(--cream);overflow-x:hidden;font-size:17px}
+body.locked{overflow:hidden}
+img,video{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+a{color:inherit}
+
+/* ---------- splash ---------- */
+.splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--cream);transition:opacity .6s var(--ease) .15s,visibility 0s .8s}
+.splash-in{display:grid;place-items:center;gap:6px}
+.splash img{width:min(68vw,300px);animation:rise 1s var(--out) both}
+.splash .cup{transform:scale(.9);animation:rise 1s var(--out) .2s both}
+body.ready .splash{opacity:0;visibility:hidden}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+
+/* coffee cup with steam (drawn from the PDF illustration) */
+.cup{position:relative;width:92px;height:96px}
+.cup .lid{position:absolute;left:18px;top:24px;width:52px;height:14px;background:linear-gradient(var(--orange2) 0 45%,var(--orange) 45%);border-radius:3px 3px 0 0}
+.cup .body{position:absolute;left:20px;top:38px;width:48px;height:42px;background:#D9C3A5;border-radius:0 0 4px 4px}
+.cup .handle{position:absolute;left:6px;top:44px;width:20px;height:22px;border:6px solid #D9C3A5;border-right:0;border-radius:12px 0 0 12px}
+.cup .plate{position:absolute;left:0;top:80px;width:92px;height:12px;background:linear-gradient(var(--orange2) 0 45%,var(--brown) 45%);border-radius:0 0 46px 46px/0 0 12px 12px}
+.steam{position:absolute;left:24px;top:-26px;width:44px;height:50px}
+.steam path{fill:none;stroke:var(--gold);stroke-width:3;stroke-linecap:round;opacity:0;animation:steam 2.8s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:.9s}.steam path:nth-child(3){animation-delay:1.8s}
+@keyframes steam{0%{opacity:0;transform:translateY(14px) scaleY(.7)}35%{opacity:.75}100%{opacity:0;transform:translateY(-12px) scaleY(1.1)}}
+
+/* ---------- top bar ---------- */
+.topbar{position:fixed;top:0;right:0;z-index:45;padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
+.lang{font:700 13px/1 "Playfair Display";letter-spacing:.12em;background:var(--paper);color:var(--red);padding:10px 14px;border-radius:99px;box-shadow:0 0 0 1px var(--line),0 6px 18px rgba(110,63,28,.15);transition:transform .15s var(--ease)}
+.lang:active{transform:scale(.92)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:92svh;display:grid;place-items:center;padding:90px 22px 60px;overflow:hidden;isolation:isolate}
+.hero .bg{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.hero .bg img{width:100%;height:100%;object-fit:cover;animation:kb 22s ease-in-out infinite alternate;transform-origin:60% 40%}
+@keyframes kb{from{transform:scale(1.05)}to{transform:scale(1.22) translate(-2%,2%)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(253,239,227,.35),rgba(253,239,227,.1) 40%,var(--cream) 98%)}
+.card{position:relative;background:var(--cream);padding:34px 30px 26px;text-align:center;max-width:380px;width:100%;
+  box-shadow:0 0 0 6px var(--cream),0 0 0 7px var(--line),0 0 0 10px var(--cream),0 0 0 11px var(--line2),0 40px 60px -30px rgba(110,63,28,.6);
+  border-radius:4px 4px 30px 4px;opacity:0;transform:translateY(26px)}
+body.ready .card{animation:cardin .9s var(--out) .1s forwards}
+@keyframes cardin{to{opacity:1;transform:none}}
+.logos{position:relative}
+.logos img{width:min(66vw,290px);margin:0 auto;transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.logos .l2{position:absolute;inset:0;opacity:0;transform:translateY(8px)}
+body[data-menu=cafeteria] .logos .l1{opacity:0;transform:translateY(-8px)}
+body[data-menu=cafeteria] .logos .l2{opacity:1;transform:none}
+.sub{display:block;margin-top:6px;font:600 15px "Playfair Display";letter-spacing:.32em;color:var(--brown);text-transform:none}
+body[data-menu=cafeteria] .sub{visibility:hidden}
+.card .cup{position:absolute;right:-30px;bottom:-34px;transform:scale(.75);transform-origin:right bottom}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font:600 13px "Playfair Display";letter-spacing:.24em;text-transform:uppercase;color:var(--gold);text-decoration:none}
+.cta i{width:34px;height:34px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;animation:bob 2s var(--ease) infinite}
+.cta i::before{content:"";width:8px;height:8px;border:solid var(--gold);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}
+@keyframes bob{50%{transform:translateY(6px)}}
+
+/* ---------- tabs + nav ---------- */
+#tabs{display:flex;justify-content:center;gap:6px;margin:-26px auto 0;position:relative;z-index:5;width:max-content;padding:6px;background:var(--paper);border-radius:99px;box-shadow:0 0 0 1px var(--line),0 16px 30px -18px rgba(110,63,28,.55)}
+#tabs button{font:600 15px "Playfair Display";padding:10px 20px;border-radius:99px;color:var(--muted);transition:background .35s var(--ease),color .35s}
+#tabs button[aria-selected=true]{background:var(--red);color:#fff}
+#nav{position:sticky;top:0;z-index:30;margin-top:14px;padding:calc(8px + env(safe-area-inset-top)) 70px 8px 0;transition:background .3s,box-shadow .3s}
+body.scrolled #nav{background:rgba(253,239,227,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+.nav-track{display:flex;gap:4px;overflow-x:auto;padding:4px 16px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+.nav-track::-webkit-scrollbar{display:none}
+.nav-track a{flex:none;text-decoration:none;font:600 15px "Playfair Display";padding:9px 13px;color:var(--muted);position:relative;transition:color .3s}
+.nav-track a::after{content:"";position:absolute;left:13px;right:13px;bottom:4px;height:2px;background:var(--orange);transform:scaleX(0);transition:transform .35s var(--ease)}
+.nav-track a.on{color:var(--red)}
+.nav-track a.on::after{transform:scaleX(1)}
+
+/* ---------- featured ---------- */
+main{max-width:780px;margin:0 auto;padding:4px 0 30px;transition:opacity .22s}
+body.switching main{opacity:0}
+#featured{padding:18px 0 4px}
+.feat-head{display:flex;align-items:baseline;justify-content:space-between;padding:0 22px 12px}
+.feat-head h2{font:italic 500 clamp(30px,8vw,40px)/1 "Playfair Display";color:var(--gold)}
+body[data-menu=cafeteria] .feat-head h2{font:400 clamp(38px,10vw,50px)/1 "Great Vibes";color:var(--red2)}
+.swipe{font:italic 400 15px "Crimson Pro";color:var(--muted)}
+.swipe i{display:inline-block;font-style:normal;animation:nudge 1.6s var(--ease) infinite}
+@keyframes nudge{50%{transform:translateX(5px)}}
+.feat-track{display:flex;gap:16px;overflow-x:auto;padding:6px 22px 26px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.feat-track::-webkit-scrollbar{display:none}
+.feat-card{position:relative;flex:none;width:min(64vw,290px);aspect-ratio:4/5.3;border-radius:6px 6px 34px 6px;overflow:hidden;scroll-snap-align:center;background:var(--cream2);
+  box-shadow:0 0 0 1px rgba(255,255,255,.6) inset,0 24px 34px -22px rgba(110,63,28,.75);opacity:0;transform:translateY(28px);transition:transform .6s var(--out) calc(var(--i)*80ms),opacity .6s var(--ease) calc(var(--i)*80ms)}
+#featured.in .feat-card{opacity:1;transform:none}
+.feat-card:active{transform:scale(.97)!important;transition-duration:.15s}
+.feat-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.feat-card:hover .feat-media{transform:scale(1.06)}
+.feat-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(40,20,10,.78))}
+.feat-info{position:absolute;left:16px;right:16px;bottom:16px;z-index:1;color:#fff;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.feat-name{font:600 21px/1.1 "Playfair Display";text-wrap:balance}
+.feat-price{flex:none;font:700 17px "Playfair Display";color:var(--orange)}
+.live{position:absolute;z-index:1;top:12px;left:12px;font:600 10px "Playfair Display";letter-spacing:.18em;text-transform:uppercase;color:#fff;background:rgba(40,20,10,.35);backdrop-filter:blur(6px);padding:6px 10px;border-radius:99px;display:flex;gap:6px;align-items:center}
+.live b{width:6px;height:6px;border-radius:50%;background:var(--orange);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+
+/* ---------- sections ---------- */
+.sec{position:relative;margin:34px 18px;padding:28px 22px 22px;background:var(--paper);border-radius:4px 4px 30px 4px;
+  box-shadow:0 0 0 5px var(--cream),0 0 0 6px var(--line),0 0 0 9px var(--cream),0 0 0 10px var(--line2);opacity:0;transform:translateY(30px);transition:opacity .7s var(--ease),transform .8s var(--out)}
+.sec.in{opacity:1;transform:none}
+.sec-head{margin-bottom:12px}
+.sec-head h2{font:700 clamp(22px,6.4vw,30px)/1.1 "Playfair Display";color:var(--gold);letter-spacing:.06em;text-transform:uppercase;display:inline-block;position:relative;padding-bottom:6px}
+.sec-head h2::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:linear-gradient(90deg,var(--orange),transparent);transform:scaleX(0);transform-origin:left;transition:transform .9s var(--ease) .25s}
+.sec.in .sec-head h2::after{transform:scaleX(1)}
+.sec.script .sec-head h2{font:italic 500 clamp(34px,10vw,46px)/1 "Playfair Display";text-transform:none;letter-spacing:0}
+.kicker{font:italic 400 16px "Crimson Pro";color:var(--muted);text-decoration:underline;text-underline-offset:3px;margin-top:4px}
+body[data-menu=cafeteria] .sec-head h2{color:var(--red2);font-size:clamp(18px,5.2vw,22px);letter-spacing:.14em}
+body[data-menu=cafeteria] .sec.script .sec-head h2{font:400 clamp(44px,12vw,56px)/1 "Great Vibes";letter-spacing:0;color:var(--red2)}
+body[data-menu=cafeteria] .sec-head h2::after{background:linear-gradient(90deg,var(--red2),transparent)}
+.note{font-style:italic;color:var(--muted);font-size:15.5px;line-height:1.4;margin:0 0 12px}
+.note.after{margin:12px 0 0}
+.sizes{display:flex;justify-content:flex-end;font:700 15px "Playfair Display";color:var(--orange)}
+.sizes span{display:flex}
+.sizes b{width:54px;text-align:right}
+.items{display:flex;flex-direction:column}
+.item{display:flex;gap:14px;align-items:center;width:100%;padding:11px 0;border-top:1px solid #f7e3d6;opacity:0;transform:translateY(10px);transition:opacity .5s var(--ease) calc(var(--i)*40ms),transform .6s var(--out) calc(var(--i)*40ms),background .2s}
+.item:first-child{border-top:0}
+.sec.in .item{opacity:1;transform:none}
+.item.has-media:active{background:#fff6ef}
+.thumb{position:relative;flex:none;width:76px;height:76px;border-radius:4px 4px 18px 4px;overflow:hidden;background:var(--cream2);box-shadow:0 0 0 3px #fff,0 0 0 4px var(--line)}
+.thumb img,.thumb video{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.item.has-media:hover .thumb img{transform:scale(1.08)}
+.play{position:absolute;right:5px;bottom:5px;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center}
+.play::before{content:"";margin-left:2px;border:5px solid transparent;border-left:8px solid var(--orange2);border-right:0}
+.txt{flex:1;min-width:0}
+.row{display:flex;align-items:baseline;gap:8px}
+.name{font:700 17.5px/1.25 "Crimson Pro"}
+.badge{font-style:normal;color:var(--orange);display:inline-block;animation:twinkle 3s var(--ease) infinite}
+@keyframes twinkle{50%{transform:scale(1.25) rotate(15deg)}}
+.dots{flex:1;min-width:10px}
+.price{font:700 17px "Playfair Display";color:var(--orange);white-space:nowrap}
+.price.multi{display:flex}
+.price.multi span{width:54px;text-align:right}
+.desc{display:block;font-size:16px;line-height:1.38;color:var(--muted);margin-top:2px}
+.extras{margin-top:12px;padding-top:12px;border-top:1px solid #f3dccd}
+.extras.pre{margin:0 0 10px;padding:0;border:0}
+.ex-title{font:italic 700 14.5px "Crimson Pro";color:var(--ink);letter-spacing:.02em;margin-bottom:8px;text-transform:uppercase}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:italic 400 16px "Crimson Pro";background:#FCD2BB;border-radius:99px;padding:5px 14px}
+.chip b{font:700 15px "Playfair Display";font-style:normal;color:var(--orange2);margin-left:4px}
+body[data-menu=restaurante] .chip{background:#FFF3EA;box-shadow:0 0 0 1px var(--line) inset}
+.foot-notes{text-align:center;font-style:italic;color:var(--muted);padding:6px 28px;text-decoration:underline;text-underline-offset:3px;opacity:0;transition:opacity .6s}
+.foot-notes.in{opacity:1}
+
+/* ---------- footer ---------- */
+footer{text-align:center;padding:40px 24px calc(44px + env(safe-area-inset-bottom));border-top:1px solid var(--line);margin-top:30px;background:linear-gradient(var(--cream),var(--cream2))}
+footer .cup{margin:0 auto 18px}
+footer .flogo{width:200px;margin:0 auto 6px}
+footer p{font-size:14px;color:var(--muted);max-width:420px;margin:10px auto 0;line-height:1.5}
+footer a{color:var(--red);font-weight:700}
+#toTop{margin-top:18px;font:600 12px "Playfair Display";letter-spacing:.2em;text-transform:uppercase;color:var(--gold);padding:11px 18px;border-radius:99px;box-shadow:0 0 0 1px var(--gold)}
+
+/* ---------- sheet ---------- */
+#sheet{position:fixed;inset:0;z-index:60;background:rgba(40,20,10,0);display:flex;align-items:flex-end;justify-content:center;transition:background .4s}
+#sheet[hidden]{display:none}
+#sheet.open{background:rgba(40,20,10,.5)}
+.sheet-card{position:relative;width:100%;max-width:560px;max-height:92vh;overflow:auto;background:var(--cream);border-radius:28px 28px 0 0;transform:translateY(100%);transition:transform .5s var(--out)}
+#sheet.open .sheet-card{transform:none}
+.sheet-card::before{content:"";position:absolute;z-index:3;top:8px;left:50%;width:44px;height:5px;margin-left:-22px;border-radius:9px;background:rgba(255,255,255,.85)}
+.sheet-close{position:absolute;z-index:3;top:14px;right:14px;width:40px;height:40px;border-radius:50%;background:rgba(253,239,227,.95);display:grid;place-items:center;font:500 24px/1 "Playfair Display";box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.sheet-media{position:relative;aspect-ratio:1/1;max-height:60vh;width:100%;background:var(--cream2);overflow:hidden}
+.sheet-media .sm{width:100%;height:100%;object-fit:cover;animation:kenburns 10s ease-out both}
+@keyframes kenburns{from{transform:scale(1.14)}}
+.ph{position:absolute;left:12px;bottom:10px;font-size:12px;color:#fff;background:rgba(0,0,0,.35);padding:3px 8px;border-radius:8px}
+.sheet-txt{padding:22px 24px calc(28px + env(safe-area-inset-bottom))}
+.sheet-txt h3{font:600 28px/1.1 "Playfair Display";color:var(--red);margin-bottom:8px}
+.sheet-txt p{font-size:18px;line-height:1.45;color:var(--muted)}
+.sheet-price{margin-top:16px;display:flex;gap:18px}
+.sheet-price span{font:700 26px "Playfair Display";color:var(--orange);display:inline-flex;gap:6px;align-items:baseline;animation:rise .6s var(--out) .15s both}
+.sheet-price small{font:600 13px "Playfair Display";color:var(--gold)}
+
+@media (min-width:760px){ .feat-card{width:270px} .sec{margin:40px 24px;padding:34px 34px 26px} }
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .sec,.item,.feat-card,.card{opacity:1!important;transform:none!important}
+}
+</style>
+</head>
+<body>
+<div class="splash" aria-hidden="true"><div class="splash-in">
+  <div class="cup"><svg class="steam" viewBox="0 0 44 50"><path d="M8 48c-6-10 6-14 0-24s4-14 0-22"/><path d="M22 48c-6-10 6-14 0-24s4-14 0-22"/><path d="M36 48c-6-10 6-14 0-24s4-14 0-22"/></svg><i class="lid"></i><i class="handle"></i><i class="body"></i><i class="plate"></i></div>
+  <img src="img/logo.svg" alt="">
+</div></div>
+
+<div class="topbar"><button id="langBtn" class="lang" aria-label="Cambiar idioma / Change language">EN</button></div>
+
+<header class="hero">
+  <div class="bg"><img src="img/hero.jpg" alt=""></div>
+  <div class="card">
+    <h1 class="logos"><img class="l1" src="img/logo.svg" alt="La Terracita"><img class="l2" src="img/logo-cafe.svg" alt="" aria-hidden="true"></h1>
+    <span class="sub">Cocina Exquisita</span>
+    <a class="cta" href="#featured"><span data-i18n="scroll">Ver menú</span><i></i></a>
+    <div class="cup" aria-hidden="true"><svg class="steam" viewBox="0 0 44 50"><path d="M8 48c-6-10 6-14 0-24s4-14 0-22"/><path d="M22 48c-6-10 6-14 0-24s4-14 0-22"/><path d="M36 48c-6-10 6-14 0-24s4-14 0-22"/></svg><i class="lid"></i><i class="handle"></i><i class="body"></i><i class="plate"></i></div>
+  </div>
+</header>
+
+<div id="tabs" role="tablist"></div>
+<nav id="nav" aria-label="Secciones"></nav>
+
+<main>
+  <section id="featured"></section>
+  <div id="sections"></div>
+</main>
+
+<footer>
+  <img class="flogo" src="img/logo.svg" alt="La Terracita">
+  <p data-i18n="credits"></p>
+  <button id="toTop">↑ Top</button>
+</footer>
+
+<div id="sheet" hidden role="dialog" aria-modal="true">
+  <div class="sheet-card"><button class="sheet-close" aria-label="Cerrar">×</button><div class="sheet-body"></div></div>
+</div>
+
+<script src="data.js"></script>
+<script src="menu.js"></script>
+<script>
+  const f=document.getElementById('featured');
+  new IntersectionObserver((e,o)=>e.forEach(x=>{if(x.isIntersecting){f.classList.add('in');o.disconnect()}}),{threshold:.15}).observe(f);
+</script>
+</body>
+</html>
